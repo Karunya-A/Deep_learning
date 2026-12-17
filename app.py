@@ -1,57 +1,77 @@
-#import libraries
+
+# 1. Import Libraries
 
 import streamlit as st
 import tensorflow as tf
 import numpy as np
-from PIL import image,imageOps
+from PIL import Image, ImageOps
 
-#load trained CNN model
 
-model  = tf.keras.models.load_model("mnist_cnn.keras")
+# 2. Load Trained CNN Model
 
-#create webapplication
+model = tf.keras.models.load_model("mnist_cnn.keras")
+
+
+# 3. Create Web Application
 
 st.title("MNIST Digit Classifier")
-st.write("upload a handwritten digit image")
 
-#upload image
+st.write("Upload a handwritten digit image")
+
+
+# 4. Upload Image
 
 upload_file = st.file_uploader(
-  "Upload Image",
-  type = ["png",jpg","jpeg"]
-  )
-#process upload image
-
-if upload_file is not Non:
-          image = Image.open(upload_file).convert("L")
-          st.image(image,caption = "Upload Image")
-          image = image.resize((28,28))
-
-#convert image into array
-
-image_array = 255-image_array
-
-#normalize image
-
-image_array = image_array/255.0
-
-#reshape image
-
-image_array = image_array.reshape(1,28,28,1)
-
-#predict image
-
-prediction = model.predict(image_array)
-predict_digit = np.argmax(prediction)*100
-
-#Display result
-
-st.suces("f
+    "Upload Image",
+    type=["png", "jpg", "jpeg"]
+)
 
 
+# 5. Process Uploaded Image
+
+if upload_file is not None:
+
+    image = Image.open(upload_file).convert("L")
+
+    st.image(image, caption="Uploaded Image")
+
+    image = image.resize((28, 28))
 
 
+    # 6. Convert Image into Array
 
+    image_array = np.array(image)
+
+
+    # 7. Invert Image
+
+    image_array = 255 - image_array
+
+
+    # 8. Normalize Image
+
+    image_array = image_array / 255.0
+
+
+    # 9. Reshape Image
+
+    image_array = image_array.reshape(1, 28, 28, 1)
+
+
+    # 10. Predict Image
+
+    prediction = model.predict(image_array)
+
+    predicted_digit = np.argmax(prediction)
+
+
+    # 11. Display Result
+
+    st.success(f"Predicted Digit: {predicted_digit}")
+
+    confidence = np.max(prediction) * 100
+
+    st.write(f"Confidence: {confidence:.2f}%")
 
 
 
